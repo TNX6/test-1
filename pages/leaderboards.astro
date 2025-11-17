@@ -1,0 +1,48 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import LeaderboardsScript from '~/components/LeaderboardsScript.astro';
+
+const metadata = {
+  title: 'Leaderboards — TNX6',
+  ignoreTitleTemplate: true,
+};
+---
+
+<Layout metadata={metadata}>
+  <section class="max-w-6xl mx-auto py-16 px-6 space-y-16 text-white">
+    <h1 class="text-5xl font-extrabold text-center mb-12 bg-gradient-to-r from-[#ffda6a] to-[#c29200] bg-clip-text text-transparent drop-shadow-[0_0_10px_rgba(198,164,79,0.5)] tracking-wide">
+      Leaderboards
+    </h1>
+
+    <div class="text-center mb-12">
+      <input
+        id="search"
+        type="text"
+        placeholder="Search users..."
+        class="w-full max-w-md px-4 py-2 rounded-lg bg-black/40 border border-[#c6a44f]/30 text-[#f7e6ac] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#c6a44f]/60"
+      />
+    </div>
+
+    <!-- POINTS -->
+    <div>
+      <h2 class="text-3xl font-bold mb-8 bg-gradient-to-r from-[#ffda6a] to-[#c29200] bg-clip-text text-transparent">Points</h2>
+      <div id="points-list" class="space-y-3"></div>
+      <div class="flex justify-center gap-4 mt-6">
+        <button id="loadMorePoints" class="px-6 py-2 bg-[#c6a44f]/20 border border-[#c6a44f]/40 rounded-lg text-[#f7e6ac] hover:bg-[#c6a44f]/30 transition">Show More</button>
+        <button id="showLessPoints" class="px-6 py-2 bg-[#c6a44f]/10 border border-[#c6a44f]/30 rounded-lg text-[#f7e6ac] hover:bg-[#c6a44f]/20 transition hidden">Show Less</button>
+      </div>
+    </div>
+
+    <!-- WATCHTIME -->
+    <div>
+      <h2 class="text-3xl font-bold mb-8 bg-gradient-to-r from-[#ffda6a] to-[#c29200] bg-clip-text text-transparent">Watchtime</h2>
+      <div id="watchtime-list" class="space-y-3"></div>
+      <div class="flex justify-center gap-4 mt-6">
+        <button id="loadMoreWatchtime" class="px-6 py-2 bg-[#c6a44f]/20 border border-[#c6a44f]/40 rounded-lg text-[#f7e6ac] hover:bg-[#c6a44f]/30 transition">Show More</button>
+        <button id="showLessWatchtime" class="px-6 py-2 bg-[#c6a44f]/10 border border-[#c6a44f]/30 rounded-lg text-[#f7e6ac] hover:bg-[#c6a44f]/20 transition hidden">Show Less</button>
+      </div>
+    </div>
+  </section>
+
+  <LeaderboardsScript />
+</Layout>
